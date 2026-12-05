@@ -1,37 +1,17 @@
 import numpy as np
 
 def mse(y_true, y_predicted):
-    mse = 0
-    count = 0
-    for i in range(len(y_true)):
-        y_i = y_true[i]
-        y_predicted_i = y_predicted[i]
-        mse+=(y_i - y_predicted_i)**2
-        count+=1
-    return mse/count
+    count=y_true.shape[0]
+    mse=(1/count)*(np.sum((y_true-y_predicted)**2))
+    return mse
 
 def mae(y_true, y_predicted):
-    mae=0
-    count=0
-    for i in range(len(y_true)):
-        y_i = y_true[i]
-        y_predicted_i = y_predicted[i]
-        if y_i > y_predicted_i:
-            tmp = y_predicted_i
-            y_predicted_i = y_i
-            y_i = tmp
-        mae+=(y_predicted_i - y_i)
-        count+=1
-    return mae/count
+    count=y_true.shape[0]
+    mae=(1/count)*(np.abs(y_predicted-y_true).sum())
+    return mae
     
 def rsquare(y_true, y_predicted):
-    model_error=0
-    worst_model_error=0
-    mean=np.mean(y_true)
-    for i in range(len(y_true)):
-        y_i=y_true[i]
-        y_predicted_i=y_predicted[i]
-        model_error+=(y_predicted_i-y_i)**2
-        worst_model_error+=(mean - y_i)**2
-    return 1-model_error/worst_model_error
+    model_error=np.sum((y_true-y_predicted)**2)
+    base_model_error=np.sum((np.mean(y_true)-y_true)**2)
+    return 1-model_error/base_model_error
         
